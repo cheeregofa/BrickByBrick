@@ -1,0 +1,35 @@
+{
+    "name": "小兔子遊戲屋",
+    "short_name": "小兔子遊戲屋",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#4A4C9E",
+    "theme_color": "#4A4C9E",
+    "description": "親子一起玩的數字、故事和恐龍影子遊戲",
+    "orientation": "landscape",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
