@@ -22,20 +22,12 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="親子一起玩的數字、故事和恐龍影子遊戲">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <!-- 一開始就照手機的寬度排，遊戲開好之前的提示字才不會很小 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="小兔子遊戲屋">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
@@ -45,6 +37,7 @@
 
   <title>小兔子遊戲屋</title>
   <link rel="manifest" href="manifest.json">
+  <script src="install.js" defer></script>
   <style>
     /* 遊戲載入前的畫面：跟開始頁一樣的傍晚顏色，小兔子輕輕跳 */
     body { margin: 0; background: #4a4c9e; }
@@ -58,6 +51,33 @@
     #turn small { font-size: 17px; font-weight: 400; opacity: .85; }
     @keyframes turn { 0%, 20% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
     @media (orientation: portrait) { #turn { display: grid; } }
+    /* 手機：先裝到桌面（install.js），蓋在最上面 */
+    #add { position: fixed; inset: 0; z-index: 10000; display: grid; overflow: auto; padding: 20px; background: #4a4c9e; font: 400 18px/1.55 system-ui, "Microsoft JhengHei", sans-serif; color: #4b3228; }
+    #add[hidden] { display: none; }
+    #add .card { box-sizing: border-box; width: min(100%, 420px); margin: auto; padding: 26px 24px 22px; border-radius: 28px; background: #fff6e3; box-shadow: 0 8px 0 #30326b; text-align: center; }
+    #add img { width: 104px; height: 104px; border-radius: 24px; }
+    #add h1 { margin: 12px 0 6px; font-size: 25px; line-height: 1.35; }
+    #add p { margin: 0 0 18px; }
+    #add ol { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: n; text-align: left; }
+    #add ol:not([hidden]) { display: grid; gap: 10px; }
+    #add li { display: flex; gap: 12px; align-items: flex-start; counter-increment: n; }
+    #add li::before { content: counter(n); flex: none; width: 30px; height: 30px; border-radius: 50%; background: #5b9bd8; color: #fff; font-weight: 700; line-height: 30px; text-align: center; }
+    #add svg { width: 22px; height: 22px; margin: 0 2px; vertical-align: -4px; fill: none; stroke: #2f7fd0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #add .go { display: grid; gap: 12px; }
+    #add button { border: 0; border-radius: 999px; padding: 15px 28px; background: #f2913d; box-shadow: 0 5px 0 #c56a1d; color: #fff; font: 700 21px/1.2 system-ui, "Microsoft JhengHei", sans-serif; }
+    #add button[hidden] { display: none; }
+    #add .no { padding: 12px 28px; background: #e9dcc3; box-shadow: none; color: #6b5245; font-size: 18px; }
+    #add button:focus-visible { outline: 4px solid #5b9bd8; outline-offset: 3px; }
+    #add small { display: block; margin-top: 16px; font-size: 15px; color: #80685a; }
+    @media (orientation: landscape) and (max-height: 560px) {
+      #add { padding: 12px; }
+      #add .card { display: flex; gap: 22px; align-items: center; width: min(100%, 660px); padding: 18px 24px; text-align: left; }
+      #add h1 { margin-top: 0; font-size: 23px; }
+      #add p, #add ol { margin-bottom: 12px; }
+      #add .go { grid-auto-flow: column; justify-content: start; }
+      #add small { margin-top: 10px; }
+      #add:has(ol:not([hidden])) small { display: none; }
+    }
     @media (prefers-reduced-motion: reduce) { #wait img { animation: none; } #turn i { animation: none; transform: rotate(-90deg); } }
   </style>
 </head>

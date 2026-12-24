@@ -2,7 +2,7 @@
     "name": "小兔子遊戲屋",
     "short_name": "小兔子遊戲屋",
     "start_url": ".",
-    "display": "standalone",
+    "display": "fullscreen",
     "background_color": "#4A4C9E",
     "theme_color": "#4A4C9E",
     "description": "親子一起玩的數字、故事和恐龍影子遊戲",
